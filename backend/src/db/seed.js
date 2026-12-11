@@ -42,7 +42,7 @@ try {
         await sql(conn, 'INSERT INTO kos_foto (kos_id,path,urutan) VALUES (?,?,?)', [kosId, path, index + 1]);
       }
     }
-    const hash = await hashPassword('SiKos-Demo-2026');
+    const hash = await hashPassword('12345678');
     for (const [name, email] of [['Raka Demo', 'raka@sikos.test'], ['Dinda Demo', 'dinda@sikos.test']]) {
       await sql(conn, 'INSERT INTO users (nama,email,password_hash) VALUES (?,?,?) ON DUPLICATE KEY UPDATE id=id', [name, email, hash]);
     }
